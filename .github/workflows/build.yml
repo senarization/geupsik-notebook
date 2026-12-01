@@ -3,6 +3,7 @@ name: Windows 빌드
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     tags: ['v*']
 
 permissions:
