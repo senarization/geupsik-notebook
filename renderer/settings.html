@@ -23,6 +23,17 @@
 </section>
 
 <section>
+  <h2>좋아하는 메뉴</h2>
+  <p class="hint">위젯에서 메뉴를 눌러도 등록돼요. '떡볶이'처럼 단어만 넣으면 짜장떡볶이까지 표시돼요.</p>
+  <form id="favForm" class="row">
+    <label for="favInput" class="sr">좋아하는 메뉴</label>
+    <input id="favInput" type="text" placeholder="닭강정" autocomplete="off">
+    <button type="submit">추가</button>
+  </form>
+  <ul id="favList" class="chips"></ul>
+</section>
+
+<section>
   <h2>꾸미기</h2>
   <label class="toggle"><input id="baseball" type="checkbox"> 야구 모드</label>
   <div id="teamWrap" class="team-wrap">

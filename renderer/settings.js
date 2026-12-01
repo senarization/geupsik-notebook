@@ -26,10 +26,35 @@
     $('teamWrap').classList.toggle('off', !s.baseball);
   }
 
+  function showFavs() {
+    const ul = $('favList');
+    ul.innerHTML = '';
+    (s.favorites || []).forEach((k) => {
+      const li = document.createElement('li');
+      li.appendChild(document.createTextNode(k));
+      const x = document.createElement('button');
+      x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', k + ' 삭제');
+      x.onclick = async () => { s = await api.setSettings({ favorites: s.favorites.filter((v) => v !== k) }); showFavs(); };
+      li.appendChild(x);
+      ul.appendChild(li);
+    });
+  }
+
   async function init() {
     s = await api.getSettings();
     showSchool();
     showTeams();
+    showFavs();
+    $('favForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const v = $('favInput').value.trim();
+      if (!v) return;
+      const list = s.favorites || [];
+      if (!list.includes(v)) s = await api.setSettings({ favorites: [...list, v] });
+      $('favInput').value = '';
+      showFavs();
+    };
+    window.addEventListener('focus', async () => { s = await api.getSettings(); showFavs(); });
     $('baseball').checked = !!s.baseball;
     $('alwaysOnTop').checked = !!s.alwaysOnTop;
     $('autoStart').checked = !!s.autoStart;

@@ -1,7 +1,7 @@
 {
   "name": "geupsik-notebook",
   "productName": "급식 알림장",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "오늘의 급식과 콩글리시를 알려주는 바탕화면 위젯",
   "main": "main.js",
   "author": "이세나",

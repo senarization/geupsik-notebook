@@ -79,6 +79,15 @@
     }
   }
 
+  const favs = () => (settings.favorites || []).filter(Boolean);
+  const isFav = (name) => favs().some((k) => name.includes(k));
+
+  async function toggleFav(name) {
+    const list = favs();
+    const next = isFav(name) ? list.filter((k) => !name.includes(k)) : [...list, name];
+    settings = await api.setSettings({ favorites: next });
+  }
+
   function applyTheme() {
     document.body.classList.toggle('baseball', !!settings.baseball);
     document.documentElement.style.setProperty('--team', settings.teamColor || '#d6001c');
@@ -102,6 +111,7 @@
     const menu = $('menu');
     menu.innerHTML = '';
     $('meta').textContent = '';
+    $('eyebrow').textContent = "TODAY'S LINEUP";
 
     if (!settings.school) {
       setStatus('설정에서 우리 학교를 골라 주세요', true);
@@ -126,14 +136,23 @@
       setStatus('이날은 급식 정보가 없어요');
     } else {
       setStatus('');
+      let anyFav = false;
       meal.dishes.forEach((name, i) => {
+        const fav = isFav(name);
+        anyFav = anyFav || fav;
         const li = document.createElement('li');
+        li.className = fav ? 'fav' : '';
+        li.title = fav ? '눌러서 좋아하는 메뉴 해제' : '눌러서 좋아하는 메뉴로 표시';
         const box = document.createElement('span'); box.className = 'box';
+        const heart = document.createElement('span'); heart.className = 'heart'; heart.textContent = '♥';
         const num = document.createElement('span'); num.className = 'num'; num.textContent = String(i + 1);
-        const txt = document.createElement('span'); txt.textContent = name;
-        li.append(box, num, txt);
+        const txt = document.createElement('span'); txt.className = 'txt'; txt.textContent = name;
+        const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = '홈런';
+        li.append(box, heart, num, txt, tag);
+        li.onclick = () => toggleFav(name);
         menu.appendChild(li);
       });
+      $('eyebrow').textContent = anyFav ? 'HOME RUN DAY!' : "TODAY'S LINEUP";
       $('meta').textContent = `${meal.kcal ? meal.kcal + ' kcal · ' : ''}${settings.school.name}`;
     }
     fitWindow();

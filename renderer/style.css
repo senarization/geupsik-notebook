@@ -19,6 +19,13 @@ h1{margin:0;font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:var(
 .dateline #date{min-width:150px}
 .menu{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .menu li{display:flex;gap:9px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--line);font-size:19px;font-weight:700;line-height:1.15}
+.menu li{-webkit-app-region:no-drag;cursor:pointer}
+.menu li:hover{background:rgba(0,0,0,.03)}
+.menu .heart{display:none;width:13px;color:#e2574c;font-size:16px;line-height:1;flex-shrink:0;text-align:center}
+.menu li.fav .box{display:none}
+.menu li.fav .heart{display:inline-block}
+.menu li.fav .txt{background:linear-gradient(transparent 55%,#ffe36e 55%)}
+.menu .tag{display:none;margin-left:auto;font-family:Jua,sans-serif;font-weight:400;font-size:12px;color:#fff;background:var(--team);border-radius:999px;padding:2px 8px;flex-shrink:0}
 .menu .box{width:13px;height:13px;border:2px solid var(--ink);border-radius:3px;flex-shrink:0}
 .menu .num{display:none;width:20px;height:20px;border-radius:50%;background:var(--team);color:#fff;font-family:Jua,sans-serif;font-weight:400;font-size:12px;align-items:center;justify-content:center;flex-shrink:0}
 .status{padding:14px 2px;font-size:18px;color:var(--muted);text-align:center;border-bottom:1px solid var(--line)}
@@ -39,6 +46,9 @@ body.baseball .eyebrow{display:block}
 body.baseball h1{color:var(--text)}
 body.baseball .menu .box{display:none}
 body.baseball .menu .num{display:inline-flex}
+body.baseball .menu li.fav .heart{display:none}
+body.baseball .menu li.fav .tag{display:inline-block}
+body.baseball .menu li.fav .txt{background:none;color:var(--team)}
 body.baseball .kong{background:#fff;border:1.5px dashed #b9ad92;border-radius:6px;transform:none}
 body.baseball .ticket-side{display:flex;width:26px}
 body.baseball .kong-main{font-size:17px}

@@ -10,6 +10,7 @@ const DEFAULTS = {
   autoStart: true,
   zoom: 1,
   apiKey: '',
+  favorites: [],           // 좋아하는 메뉴 키워드
   pos: null                // { x, y }
 };
 
@@ -87,7 +88,7 @@ function createWidget() {
 function openSettings() {
   if (settingsWin && !settingsWin.isDestroyed()) { settingsWin.show(); settingsWin.focus(); return; }
   settingsWin = new BrowserWindow({
-    width: 440, height: 680, resizable: false, minimizable: false, maximizable: false,
+    width: 440, height: 720, resizable: false, minimizable: false, maximizable: false,
     title: '급식 알림장 설정', autoHideMenuBar: true, show: false,
     icon: path.join(__dirname, 'build', 'icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
