@@ -1,0 +1,39 @@
+{
+  "name": "geupsik-notebook",
+  "productName": "급식 알림장",
+  "version": "1.0.0",
+  "description": "오늘의 급식과 콩글리시를 알려주는 바탕화면 위젯",
+  "main": "main.js",
+  "author": "이세나",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "kr.senarization.geupsik-notebook",
+    "productName": "급식 알림장",
+    "artifactName": "geupsik-notebook-${version}-${name}.${ext}",
+    "files": ["main.js", "preload.js", "renderer/**/*", "build/icon.png"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": {
+      "icon": "build/icon.png",
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "geupsik-notebook-setup-${version}.${ext}",
+      "shortcutName": "급식 알림장",
+      "runAfterFinish": true
+    },
+    "portable": {
+      "artifactName": "geupsik-notebook-portable-${version}.${ext}"
+    }
+  }
+}

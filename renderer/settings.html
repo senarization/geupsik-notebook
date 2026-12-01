@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; font-src 'self'">
+<title>급식 알림장 설정</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<h1>급식 알림장 설정</h1>
+
+<section>
+  <h2>우리 학교</h2>
+  <p id="current" class="current">아직 고른 학교가 없어요</p>
+  <form id="searchForm" class="row">
+    <label for="q" class="sr">학교 이름</label>
+    <input id="q" type="text" placeholder="대영중학교" autocomplete="off">
+    <button type="submit">검색</button>
+  </form>
+  <p id="searchMsg" class="msg" role="status"></p>
+  <ul id="results" class="results"></ul>
+</section>
+
+<section>
+  <h2>꾸미기</h2>
+  <label class="toggle"><input id="baseball" type="checkbox"> 야구 모드</label>
+  <div id="teamWrap" class="team-wrap">
+    <p class="hint">팀 컬러</p>
+    <div id="teams" class="teams"></div>
+  </div>
+  <label for="zoom" class="field">크기 <span id="zoomVal"></span></label>
+  <input id="zoom" type="range" min="0.8" max="1.5" step="0.05">
+</section>
+
+<section>
+  <h2>동작</h2>
+  <label class="toggle"><input id="alwaysOnTop" type="checkbox"> 항상 다른 창 위에 표시</label>
+  <label class="toggle"><input id="autoStart" type="checkbox"> 컴퓨터를 켜면 자동으로 실행</label>
+</section>
+
+<section>
+  <h2>나이스 인증키 <span class="opt">(선택)</span></h2>
+  <p class="hint">비워 둬도 동작해요. 급식이 잘 안 불러와지면 나이스 교육정보 개방 포털에서 무료 인증키를 받아 넣어 주세요.</p>
+  <div class="row">
+    <label for="apiKey" class="sr">인증키</label>
+    <input id="apiKey" type="text" placeholder="인증키" autocomplete="off" spellcheck="false">
+    <button id="saveKey" type="button">저장</button>
+  </div>
+</section>
+
+<p class="foot">급식 정보 출처: 나이스 교육정보 개방 포털 · 위젯은 트레이 아이콘을 눌러 숨기거나 다시 볼 수 있어요.</p>
+<script src="settings.js"></script>
+</body>
+</html>

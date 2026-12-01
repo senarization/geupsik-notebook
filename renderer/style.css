@@ -1,0 +1,45 @@
+:root{--ink:#3d6fb6;--team:#d6001c;--paper:#fffdf6;--line:#c9dcef;--muted:#6b645a;--text:#2e2a24}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;overflow:hidden;user-select:none}
+body{padding:10px;font-family:Gaegu,'Malgun Gothic',sans-serif;color:var(--text)}
+button{font-family:inherit;cursor:pointer}
+.card{width:300px;background:var(--paper);border:1.5px solid #e6dcc4;border-radius:14px;display:flex;overflow:hidden;-webkit-app-region:drag;box-shadow:0 4px 14px rgba(60,45,20,.18)}
+.margin{width:26px;flex-shrink:0;background:#f6eedb;border-right:2px solid #f1a7a7;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;position:relative}
+.hole{width:10px;height:10px;border-radius:50%;background:#fff;border:1.5px solid #d9cba8}
+.stitch{display:none;position:absolute;inset:0;width:100%;height:100%}
+.stitch line,.stitch path{stroke:var(--team);stroke-width:1.6;fill:none}
+.page{flex:1;min-width:0;padding:12px 14px 14px}
+.head{display:flex;justify-content:space-between;align-items:flex-start}
+.eyebrow{display:none;font-family:Jua,sans-serif;font-size:12px;letter-spacing:1px;color:var(--team)}
+h1{margin:0;font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:var(--ink);line-height:1.2}
+.icon-btn{-webkit-app-region:no-drag;background:none;border:0;color:var(--muted);padding:4px;border-radius:6px;line-height:1;font-size:22px;min-width:28px;min-height:28px;display:inline-flex;align-items:center;justify-content:center}
+.icon-btn:hover{background:rgba(0,0,0,.06);color:var(--text)}
+.icon-btn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dateline{display:flex;align-items:center;gap:2px;margin:0 0 4px -6px;font-size:18px;color:var(--muted)}
+.dateline #date{min-width:150px}
+.menu{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.menu li{display:flex;gap:9px;align-items:center;padding:5px 2px;border-bottom:1px solid var(--line);font-size:19px;font-weight:700;line-height:1.15}
+.menu .box{width:13px;height:13px;border:2px solid var(--ink);border-radius:3px;flex-shrink:0}
+.menu .num{display:none;width:20px;height:20px;border-radius:50%;background:var(--team);color:#fff;font-family:Jua,sans-serif;font-weight:400;font-size:12px;align-items:center;justify-content:center;flex-shrink:0}
+.status{padding:14px 2px;font-size:18px;color:var(--muted);text-align:center;border-bottom:1px solid var(--line)}
+.status button{-webkit-app-region:no-drag;margin-top:6px;font-size:16px;background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:8px;padding:4px 12px}
+.meta{font-size:15px;color:var(--muted);text-align:right;margin-top:4px;min-height:18px}
+.kong{margin-top:10px;background:#fff3a8;border-radius:4px;transform:rotate(1.5deg);display:flex;overflow:hidden}
+.ticket-side{display:none;width:30px;flex-shrink:0;background:var(--team);color:#fff;font-family:Jua,sans-serif;font-size:11px;writing-mode:vertical-rl;align-items:center;justify-content:center;letter-spacing:1px}
+.kong-body{padding:8px 10px}
+.kong-label{font-family:Jua,sans-serif;font-size:12px;color:#7a6a10}
+.kong-main{font-size:18px;font-weight:700;line-height:1.25}
+.kong-main .x{color:#d9534f}
+.kong-tip{font-size:14px;color:#6b5d12;line-height:1.2}
+/* 야구 모드 */
+body.baseball .margin{border-right:0}
+body.baseball .hole{display:none}
+body.baseball .stitch{display:block}
+body.baseball .eyebrow{display:block}
+body.baseball h1{color:var(--text)}
+body.baseball .menu .box{display:none}
+body.baseball .menu .num{display:inline-flex}
+body.baseball .kong{background:#fff;border:1.5px dashed #b9ad92;border-radius:6px;transform:none}
+body.baseball .ticket-side{display:flex;width:26px}
+body.baseball .kong-main{font-size:17px}
+body.baseball .kong-label,body.baseball .kong-tip{color:var(--muted)}
